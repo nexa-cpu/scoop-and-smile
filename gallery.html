@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gallery | Scoop 'n' Smile</title><link rel="stylesheet" href="style.css"><style>#g{columns:2 170px;column-gap:12px}#g img{width:100%;margin-bottom:12px;border-radius:22px}</style>
+<body data-p="gallery"><main><section><h2>From our counter</h2><div id="g"></div></section></main><script src="app.js"></script><script>
+$('#g').innerHTML=['shop','cone','blueberry','sundae','waffle','trays-rate','loukoumades','toffee-cup','chocolate-cake','donuts','loaf-stars','strawberries','toffee-poster','scoops','loaf','counter-full','bananas','counter-close','loaf-close','menu-board','logo'].map(n=>`<img src="media/${n}.webp" alt="${n.replace('-',' ')}">`).join('');
+</script></body></html>
