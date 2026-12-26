@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your order | Scoop 'n' Smile</title><link rel="stylesheet" href="style.css">
+<body data-p="order"><main><section><h2>Your order</h2><div class="glass" id="items"></div>
+<form class="glass" id="f" style="margin-top:16px">
+<label for="how">Delivery or pickup</label><select id="how"><option>Delivery</option><option>Pickup</option></select>
+<label for="name">Your name</label><input id="name" required>
+<label for="phone">Phone number</label><input id="phone" type="tel" required>
+<div id="ad"><label for="addr">Delivery address</label><textarea id="addr" required></textarea></div>
+<label for="pay">Payment</label><select id="pay"><option>EcoCash</option><option>InnBucks</option><option>ZimSwitch</option><option>Visa</option><option>Mastercard</option><option>Cash on delivery or pickup</option></select>
+<div class="pays"><img src="media/ecocash.webp" alt="EcoCash"><img src="media/innbucks.webp" alt="InnBucks"><img src="media/zimswitch.webp" alt="ZimSwitch"><img src="media/visa.webp" alt="Visa"><img src="media/mastercard.webp" alt="Mastercard"></div>
+<p>We confirm your total, delivery fee and payment details on WhatsApp.</p><p style="margin-top:14px"><button>Send order on WhatsApp</button></p><p id="msg" role="status"></p></form></section></main><script src="app.js"></script><script>
+function render(){const a=cart.get(),box=$('#items');box.innerHTML=a.length?'':'<p>Your order is empty. <a href="menu.html">Choose from the menu</a></p>';
+ a.forEach((x,i)=>{const r=document.createElement('div');r.className='row';r.innerHTML='<span></span><button type="button">Remove</button>';r.firstChild.textContent=x.n+' · '+money(x.p);r.lastChild.onclick=()=>{a.splice(i,1);cart.set(a);render()};box.append(r)});
+ if(a.length)box.insertAdjacentHTML('beforeend',`<h3 style="margin-top:12px">Items total ${money(a.reduce((t,x)=>t+x.p,0))}</h3>`)}
+render();
+$('#how').onchange=()=>{const d=$('#how').value==='Delivery';$('#ad').hidden=!d;$('#addr').required=d};
+$('#f').onsubmit=e=>{e.preventDefault();const a=cart.get();if(!a.length)return $('#msg').textContent='Add something to your order first.';
+ const t=['New order for Scoop n Smile',...a.map(x=>x.n+' '+money(x.p)),'Items total '+money(a.reduce((s,x)=>s+x.p,0)),$('#how').value+($('#how').value==='Delivery'?' to '+$('#addr').value:''),'Name: '+$('#name').value,'Phone: '+$('#phone').value,'Payment: '+$('#pay').value].join('\n');
+ if(WHATSAPP)location.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+ else{navigator.clipboard?.writeText(t);$('#msg').textContent='Online ordering is not switched on yet. Your order was not sent.'}};
+</script></body></html>

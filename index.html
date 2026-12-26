@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scoop 'n' Smile | Ice cream, patisserie and desserts in Harare</title><link rel="stylesheet" href="style.css">
+<body data-p="index"><main>
+<div class="film"><video src="media/scooping.mp4" poster="media/scooping.webp" muted playsinline loop></video><img src="media/sundae.webp" alt="Chocolate waffle sundae"><img src="media/scoops.webp" alt="Ice cream counter"><img src="media/cone.webp" alt="Swirl cone"><img src="media/donuts.webp" alt="Glazed doughnuts">
+<div class="title"><h1>Scoop 'n' Smile</h1><p>Ice cream, patisserie and desserts, scooped fresh in Harare.</p><a class="btn" href="build.html">Build your ice cream</a> <a class="btn glass" style="color:#fff;padding:12px 22px" href="menu.html">See the menu</a></div></div>
+<svg class="drip" viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0 0H400V14C380 14 380 60 362 60S345 18 320 18 300 40 280 40 262 12 230 12 210 68 190 68 172 16 145 16 120 46 100 46 80 14 55 14 40 54 24 54 12 20 0 20Z"/></svg>
+<section><h2>Straight from the counter</h2></section><div style="overflow:hidden"><div class="reel" id="reel"></div></div>
+<section><h2>Real fruit, blended your way</h2><div class="fruit"><img src="media/strawberries.webp" alt="Fresh strawberries"><img src="media/bananas.webp" alt="Fresh bananas"></div><p style="margin:20px 0">Pick your fruit, your sweetener and milk or water. Smoothies are $4.</p><a class="btn" href="menu.html">Order a smoothie</a></section>
+<section class="glass"><h2>We deliver</h2><p>Order for delivery or pickup. Pay with EcoCash, InnBucks, bank card, or when your order arrives.</p><p style="margin-top:16px"><a class="btn" href="order.html">Start your order</a></p></section>
+</main><script src="app.js"></script><script>
+const a=['cone','sundae','waffle','loukoumades','donuts','loaf','shop','scoops'].map(n=>`<img src="media/${n}.webp" alt="${n}">`).join('');$('#reel').innerHTML=a+a;
+</script></body></html>
