@@ -1,12 +1,12 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build your ice cream | Scoop 'n' Smile</title><link rel="stylesheet" href="style.css">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build your ice cream | Scoop 'n' Smile</title><link rel="stylesheet" href="style.css"><style>.stage svg{height:32svh}</style>
 <body data-p="build"><main><section><h2>Build your cup</h2>
 <div class="stage glass"><svg id="cup" viewBox="0 0 300 380" role="img" aria-label="Your ice cream"></svg><div><b id="total"></b> <button id="add">Add to order</button> <button id="clear">Start again</button></div></div>
 <div id="opts"></div></section></main><script src="app.js"></script><script>
 const F={Vanilla:'#fff0c9',Chocolate:'#6b3a24',Strawberry:'#f48aa8','Choc Mint':'#8fd6a6',Blueberry:'#9a7bc4','Lotus Biscoff':'#d99b5b',Amarula:'#e8cfa6',Oreo:'#cfc8c4'};
 const S={'Chocolate':'#3b1a0e','Strawberry':'#c8102e','Marula caramel':'#d98a1f','Dovi drizzle':'#a9692c'};
 const T={'Baobab dust':'#f3e3bd','Honeycomb shards':'#f0b429','Roasted peanuts':'#c18a4a','Rose petals':'#e0457b','Biscoff crumb':'#b56b2c','Strawberries':'#d7263d','Banana':'#ffe07a','Sprinkles':'#4cc9f0'};
-let s=[],sauce='',top=[],cream=false;
-const price=()=>s.length*2+(sauce?.5:0)+top.length*.5+(cream?.5:0);
+let s=[],sauce='',tp=[],cream=false;
+const price=()=>s.length*2+(sauce?.5:0)+tp.length*.5+(cream?.5:0);
 const rnd=(i,m)=>(Math.sin(i*91.7)*1e4%1+1)%1*m;
 function draw(fresh){
  const pos=[[115,235],[185,235],[150,180]];
@@ -16,11 +16,11 @@ function draw(fresh){
  if(s.length){
   if(sauce)h+=`<path class="${fresh==='c'?'pour':''}" d="M112 ${hi-25}Q150 ${hi-68} 188 ${hi-25}q-4 14-10 2v32q-7 12-13 0v-24q-10-10-17 4v42q-8 11-14 0v-45q-12-12-18 0v16q-10 8-12-6z" fill="${S[sauce]}"/>`;
   if(cream)h+=`<g class="${fresh==='w'?'fall':''}" fill="#fffdf7" stroke="#e9dccb"><ellipse cx="150" cy="${hi-44}" rx="35" ry="15"/><ellipse cx="150" cy="${hi-60}" rx="25" ry="13"/><path d="M135 ${hi-68}q15-6 16-30 3 18 16 28-16 12-32 2z"/></g>`;
-  top.forEach((t,k)=>{for(let i=0;i<12;i++){const n=k*20+i+1;h+=`<rect class="${fresh===t?'fall':''}" style="--d:${i*.05}s" x="${112+rnd(n,70)}" y="${hi-(cream?72:48)+rnd(n+7,34)}" width="${t==='Banana'||t==='Strawberries'?12:8}" height="${t==='Sprinkles'?3:8}" rx="3" fill="${T[t]}"/>`}});
+  tp.forEach((t,k)=>{for(let i=0;i<12;i++){const n=k*20+i+1;h+=`<rect class="${fresh===t?'fall':''}" style="--d:${i*.05}s" x="${112+rnd(n,70)}" y="${hi-(cream?72:48)+rnd(n+7,34)}" width="${t==='Banana'||t==='Strawberries'?12:8}" height="${t==='Sprinkles'?3:8}" rx="3" fill="${T[t]}"/>`}});
  }
  h+='<path d="M55 220Q60 310 150 312T245 220Z" fill="#ffffff30" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><path d="M75 235q8 48 45 62" stroke="#fff9" stroke-width="6" fill="none" stroke-linecap="round"/>';
  $('#cup').innerHTML=h;$('#total').textContent=money(price());
- document.querySelectorAll('[data-v]').forEach(b=>{const v=b.dataset.v,g=b.dataset.g;b.classList.toggle('on',g==='s'?s.includes(v):g==='c'?sauce===v:g==='w'?cream:top.includes(v))});
+ document.querySelectorAll('[data-v]').forEach(b=>{const v=b.dataset.v,g=b.dataset.g;b.classList.toggle('on',g==='s'?s.includes(v):g==='c'?sauce===v:g==='w'?cream:tp.includes(v))});
 }
 function group(t,g,keys){$('#opts').insertAdjacentHTML('beforeend',`<h3>${t}</h3><div class="chips">${keys.map(k=>`<button data-g="${g}" data-v="${k}">${k}</button>`).join('')}</div>`)}
 group('Scoops, up to 3 ($2 each)','s',Object.keys(F));group('Sauce ($0.50)','c',Object.keys(S));group('Toppings ($0.50 each)','t',Object.keys(T));group('Finish ($0.50)','w',['Whipped cream']);
@@ -28,9 +28,9 @@ $('#opts').onclick=e=>{const {g,v}=e.target.dataset;if(!v)return;
  if(g==='s'){if(s.length<3)s.push(v);else return}
  else if(g==='c')sauce=sauce===v?'':v;
  else if(g==='w')cream=!cream;
- else top=top.includes(v)?top.filter(x=>x!==v):[...top,v];
+ else tp=tp.includes(v)?tp.filter(x=>x!==v):[...tp,v];
  draw(g==='t'?v:g)};
-$('#clear').onclick=()=>{s=[];sauce='';top=[];cream=false;draw()};
-$('#add').onclick=()=>{if(!s.length)return $('#total').textContent='Pick a scoop first';cart.add('Custom cup: '+[s.join(' + '),sauce&&sauce+' sauce',...top,cream&&'whipped cream'].filter(Boolean).join(', '),price());location.href='order.html'};
+$('#clear').onclick=()=>{s=[];sauce='';tp=[];cream=false;draw()};
+$('#add').onclick=()=>{if(!s.length)return $('#total').textContent='Pick a scoop first';cart.add('Custom cup: '+[s.join(' + '),sauce&&sauce+' sauce',...tp,cream&&'whipped cream'].filter(Boolean).join(', '),price());location.href='order.html'};
 draw();
 </script></body></html>
