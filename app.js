@@ -1,5 +1,5 @@
-// Put the shop's WhatsApp number here, digits only, e.g. '2637XXXXXXXX'
-const WHATSAPP = '';
+// Shop's WhatsApp number for orders, digits only
+const WHATSAPP = '263784862142';
 const $ = s => document.querySelector(s);
 const money = n => '$' + n.toFixed(2);
 const cart = {
