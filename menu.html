@@ -1,16 +1,18 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menu | Scoop 'n' Smile</title><link rel="stylesheet" href="style.css">
 <body data-p="menu"><main>
-<div class="film short"><video src="media/scooping.mp4" poster="media/scooping.webp" muted playsinline loop autoplay></video><div class="title"><h1>The menu</h1></div></div>
+<section style="padding-bottom:0"><h2>The menu</h2></section>
 <section class="grid" id="m"></section></main><script src="app.js"></script><script>
-const list=(s,p,l)=>s.split(',').map(n=>[n+(l?' '+l:''),p]);
-[['Scoops',list('Peanut Butter,Chocolate Brownie,Strawberry Cheesecake,Choc Mint,Choco Caramel,Rocky Road,Strawberry Pie,Chocolate Fudge,Pecan Praline,White Chocolate,Oreo,Pina Colada,Black Forest,Strawberry Milkshake,Espresso Shot,Rum n Raisin,Amarula,Chocovanilla,Lotus Biscoff,Vanilla Caramel Brownie',2,'scoop')],
-['Soft serve',list('Strawberry,Chocolate,Vanilla,Mixed',1,'soft serve')],
-['Sundaes',list('Chocolate Brownie,Rocky Road Smores,Chocolate Fudge,Choc Chip Cookie Crunch,Oreo,Black Forest',2.5,'sundae')],
-['Giant cone',[['Giant cone',3],['Giant cone, topped',4]]],
-['Milkshakes',['Strawberry','Chocolate','Bubblegum','Rum n Raisin','Cookies n Cream','Oreo'].flatMap(n=>[[n+' shake, small',3],[n+' shake, large',4]])],
-['Slushies and smoothies',[['Slushie, small',2],['Slushie, large',2.5],['Fruit smoothie',4],['Smoothie of the day',4]]],
-['Bakery',[['Chocolate twist loaf',1]]]].forEach(([t,items])=>{
-const c=document.createElement('div');c.className='glass';c.innerHTML=`<h3>${t}</h3>`;
+const list=(n,p,l)=>n.split(',').map(x=>[x+(l?' '+l:''),p]);
+[['Scoops','2395',list('Peanut Butter,Chocolate Brownie,Strawberry Cheesecake,Choc Mint,Choco Caramel,Rocky Road,Strawberry Pie,Chocolate Fudge,Pecan Praline,White Chocolate,Oreo,Pina Colada,Black Forest,Strawberry Milkshake,Espresso Shot,Rum Raisin,Amarula,Chocovanilla',1.5,'scoop')],
+['Soft serve','ca4e',list('Strawberry,Chocolate,Vanilla,Mixed',1,'soft serve')],
+['Sundaes','f022437',list('Peanut Butter Caramel,Chocolate Brownie,Rocky Road Smores,Chocolate Fudge,Birthday Cake,Choc Chip Cookie Crunch,Oreo,Pina Colada,Black Forest',2.5,'sundae')],
+['Milkshakes','',[...['Strawberry','Chocolate','Bubblegum'].flatMap(n=>[[n+' shake, small',3],[n+' shake, large',4]]),...['Rum n Raisin','Oreo','Cookies and Cream','Cheesecake'].flatMap(n=>[[n+' shake, small',4],[n+' shake, large',5]])]],
+['Fruit smoothies','5a19',[['Fruit smoothie',4]]],
+['Slushies','',[['Slushie, small',2],['Slushie, large',2.5]]],
+['Ice cream nachos','8367',[['Ice cream nachos',3]]],
+['Chocolate twist loaf','972e',[['Chocolate twist loaf',1]]],
+['Donuts','1cc0',[['Chocolate donut',1]]]].forEach(([t,pic,items])=>{
+const c=document.createElement('div');c.className='glass card';c.innerHTML=(pic?`<img class="head" src="media/${pic}.webp" alt="${t}">`:'')+`<h3>${t}</h3>`;
 items.forEach(([n,p])=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<span>${n}<br><b>${money(p)}</b></span><button>Add</button>`;const b=r.lastChild;b.onclick=()=>{cart.add(n,p);b.textContent='Added';setTimeout(()=>b.textContent='Add',900)};c.append(r)});$('#m').append(c)});
-$('#m').insertAdjacentHTML('beforeend','<div class="glass"><h3>Desserts from $0.50</h3><p>Chunky choc cookie, cookie cups, apple pie, trifle, dessert pies, brownies, Chelsea Danish, eclairs, cheesecake, cream puffs, cinnamon buns, croissants, cake slices, waffles, millionaire shortbread.</p><p>Ask in store for today\'s prices.</p></div>');
+$('#m').insertAdjacentHTML('beforeend','<div class="glass card"><img class="head" src="media/2d3a.webp" alt="Chunky choc cookies"><h3>More desserts</h3><p>Chunky choc cookie, cookie cups, apple pie, trifle, dessert pies, brownies, Chelsea Danish, eclairs, cheesecake, cream puffs, cinnamon buns, croissants, cake slices, waffles, millionaire shortbread.</p><p>Ask in store for prices.</p></div>');
 </script></body></html>
