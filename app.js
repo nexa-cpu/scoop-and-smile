@@ -9,6 +9,8 @@ const cart = {
 };
 function badge() { const e = $('#count'); if (e) e.textContent = cart.get().length || ''; }
 const page = document.body.dataset.p;
+// No payment logo files yet; the payment choices are already listed as text
+$('.pays')?.remove();
 const photo = n => `media/${n}.webp`;
 const pic = t => [[/loaf/i,'loaf'],[/soft serve|giant/i,'cone'],[/sundae/i,'sundae'],[/smoothie/i,'strawberries'],[/blueberry/i,'blueberry'],[/mint|after eight/i,'trays-rate'],[/toffee|caramel|biscoff/i,'waffle'],[/choc|brownie|oreo/i,'chocolate-cake']].find(([r]) => r.test(t))?.[1] || 'scoops';
 const thumb = src => Object.assign(document.createElement('img'), { src, className: 'thumb', alt: '' });
